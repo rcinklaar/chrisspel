@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koekje Klikker v2</title>
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="0">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0a0515;color:#fff;font-family:'Nunito',sans-serif;min-height:100vh;}
+h1{font-family:'Fredoka One',cursive;text-align:center;padding:16px 0 4px;font-size:2rem;color:#FFD700;}
+.sub{text-align:center;color:rgba(255,255,255,.35);font-size:.75rem;letter-spacing:3px;margin-bottom:14px;}
+
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;padding:0 10px;}
+.tbtn{padding:7px 16px;border-radius:20px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:rgba(255,255,255,.5);font-family:'Nunito',sans-serif;font-weight:800;font-size:.8rem;cursor:pointer;}
+.tbtn.on{background:rgba(255,215,0,.15);border-color:#FFD700;color:#FFD700;}
+
+.wrap{display:flex;flex-wrap:wrap;gap:14px;max-width:1100px;margin:0 auto;padding:0 12px 60px;}
+.left{flex:0 0 270px;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.right{flex:1;min-width:260px;}
+
+.sbox{background:rgba(255,255,255,.05);border:1px solid rgba(255,215,0,.25);border-radius:16px;padding:14px 20px;text-align:center;width:100%;}
+.slbl{font-size:.65rem;text-transform:uppercase;letter-spacing:3px;color:rgba(255,255,255,.3);}
+.sval{font-family:'Fredoka One',cursive;font-size:1.9rem;color:#FFD700;}
+.ssub{font-size:.68rem;color:rgba(255,255,255,.25);margin-top:2px;}
+.scps{font-size:.74rem;color:#00f5ff;margin-top:3px;}
+
+.cbtn{width:170px;height:170px;border-radius:50%;border:none;cursor:pointer;font-size:75px;background:radial-gradient(circle at 35% 35%,#8B4513,#4a1f05);box-shadow:0 0 0 5px rgba(255,215,0,.15),0 0 30px rgba(255,140,0,.3);transition:transform .08s;user-select:none;}
+.cbtn:active{transform:scale(.88);}
+
+.srow{display:flex;justify-content:space-between;align-items:center;width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:8px 13px;}
+.slb{font-size:.67rem;color:rgba(255,255,255,.33);text-transform:uppercase;letter-spacing:1px;}
+.svl{font-family:'Fredoka One',cursive;font-size:.95rem;color:#00f5ff;}
+
+.pinfo{width:100%;background:rgba(255,107,157,.06);border:1px solid rgba(255,107,157,.2);border-radius:10px;padding:8px 13px;}
+.plb{font-size:.64rem;color:rgba(255,107,157,.6);text-transform:uppercase;letter-spacing:1px;}
+.pvl{font-family:'Fredoka One',cursive;font-size:.92rem;color:#ff6b9d;}
+
+.pbtn{width:100%;padding:10px;border-radius:11px;border:2px solid #ff6b9d;background:rgba(255,107,157,.1);color:#ff6b9d;font-family:'Nunito',sans-serif;font-weight:800;font-size:.8rem;cursor:pointer;display:none;text-transform:uppercase;}
+.pbtn:hover{background:rgba(255,107,157,.22);}
+
+.boosts{width:100%;display:flex;flex-wrap:wrap;gap:5px;}
+.bchip{font-size:.63rem;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.28);border-radius:7px;padding:3px 8px;color:#FFD700;font-weight:700;}
+
+.tc{display:none;flex-direction:column;gap:7px;}
+.tc.on{display:flex;}
+.ptitle{font-family:'Fredoka One',cursive;font-size:.82rem;text-transform:uppercase;letter-spacing:3px;color:rgba(255,255,255,.28);margin-bottom:3px;}
+
+/* upgrade card */
+.uc{display:flex;align-items:center;gap:10px;border-radius:12px;padding:9px 12px;border:1.5px solid;}
+.uc.buy{background:rgba(57,255,20,.06);border-color:rgba(57,255,20,.4);cursor:pointer;}
+.uc.buy:hover{background:rgba(57,255,20,.12);border-color:rgba(57,255,20,.8);transform:translateX(3px);}
+.uc.nope{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.07);opacity:.38;}
+.ue{font-size:1.7rem;min-width:34px;text-align:center;}
+.ui{flex:1;min-width:0;}
+.un{font-weight:800;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ud{font-size:.68rem;color:rgba(255,255,255,.38);margin-top:1px;}
+.ur{text-align:right;flex-shrink:0;}
+.ucost{font-family:'Fredoka One',cursive;font-size:.88rem;color:#FFD700;}
+.uown{font-size:.62rem;color:rgba(255,255,255,.25);margin-top:1px;}
+
+/* prestige shop */
+.pc2{display:flex;align-items:center;gap:10px;border-radius:12px;padding:9px 12px;border:1.5px solid;}
+.pc2.buy{background:rgba(255,107,157,.1);border-color:rgba(255,107,157,.5);cursor:pointer;}
+.pc2.buy:hover{background:rgba(255,107,157,.2);}
+.pc2.nope{background:rgba(255,107,157,.03);border-color:rgba(255,107,157,.15);opacity:.38;}
+.pc2.done{background:rgba(255,215,0,.04);border-color:rgba(255,215,0,.18);opacity:.3;}
+.pccost{font-family:'Fredoka One',cursive;font-size:.88rem;color:#ff6b9d;}
+.pcbadge{font-size:.6rem;background:rgba(255,107,157,.15);color:#ff6b9d;border-radius:5px;padding:2px 6px;margin-top:2px;display:inline-block;}
+
+.ag{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.av{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;position:relative;cursor:default;}
+.av.on{background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.4);}
+.av.off{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);filter:grayscale(1) brightness(.2);}
+.av:hover::after{content:attr(data-t);position:absolute;bottom:110%;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.95);color:#fff;font-size:.62rem;padding:4px 8px;border-radius:7px;white-space:nowrap;z-index:999;border:1px solid rgba(255,215,0,.2);}
+
+.ft{position:fixed;font-family:'Fredoka One',cursive;font-size:1.2rem;color:#FFD700;pointer-events:none;z-index:9999;animation:fu .9s ease-out forwards;text-shadow:0 0 8px rgba(255,215,0,.8);}
+@keyframes fu{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-65px)}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:rgba(8,3,20,.97);border:1px solid rgba(255,215,0,.3);border-radius:12px;padding:10px 18px;display:flex;align-items:center;gap:9px;font-weight:700;font-size:.84rem;z-index:9999;transition:transform .4s cubic-bezier(.34,1.56,.64,1);max-width:92vw;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<h1>🍪 Koekje Klikker</h1>
+<p class="sub">Klik • Verdien • Prestige • Word God</p>
+
+<div class="tabs">
+  <button class="tbtn on" onclick="tab('prod',this)">⬆ Productie</button>
+  <button class="tbtn" onclick="tab('klik',this)">⚡ Klik Power</button>
+  <button class="tbtn" onclick="tab('auto',this)">🤖 Auto-Klik</button>
+  <button class="tbtn" onclick="tab('pshop',this)">✨ Prestige Shop</button>
+  <button class="tbtn" onclick="tab('ach',this)">🏆 Achievements</button>
+</div>
+
+<div class="wrap">
+  <div class="left">
+    <div class="sbox">
+      <div class="slbl">Koekjes</div>
+      <div class="sval" id="COOKIES">0</div>
+      <div class="ssub" id="TOTAL">Totaal: 0</div>
+      <div class="scps" id="CPS">+0/sec</div>
+    </div>
+    <button class="cbtn" id="COOKIE">🍪</button>
+    <div class="srow"><span class="slb">Klik Kracht</span><span class="svl" id="CP">1</span></div>
+    <div class="srow"><span class="slb">Vermenigvuldiger</span><span class="svl" id="MULT">x1</span></div>
+    <div class="pinfo"><div class="plb">Prestige</div><div class="pvl" id="PRES">0 — +0%</div></div>
+    <div class="boosts" id="BOOSTS"></div>
+    <button class="pbtn" id="PBTN" onclick="doPrestige()">✨ PRESTIGE! (+50% voor altijd)</button>
+  </div>
+
+  <div class="right">
+    <div class="tc on" id="tab-prod"></div>
+    <div class="tc" id="tab-klik"></div>
+    <div class="tc" id="tab-auto"></div>
+    <div class="tc" id="tab-pshop"></div>
+    <div class="tc" id="tab-ach">
+      <div class="ptitle">🏆 Achievements</div>
+      <div class="ag" id="ACHGRID"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="TOAST"><span id="TICON">🎉</span>&nbsp;<span id="TTEXT"></span></div>
+
+<script>
+// ======= GAME STATE =======
+var G = {
+  cookies: 0,
+  total: 0,
+  prestige: 0,
+  prestigePts: 0,
+  lastTime: Date.now(),
+  activeTab: 'prod'
+};
+
+// Permanent passes (survive prestige reset)
+var PASS = {
+  dbl: false, tri: false, acb: false,
+  c2: false, c5: false, c20: false,
+  gf: false, co: false
+};
+
+// ======= UPGRADE DATA =======
+var PROD = [
+  {e:'👆',n:'Extra Cursor',       d:'+0.1/sec', cost:10,    cps:0.1,   cnt:0},
+  {e:'🖐',n:'Helpende Hand',      d:'+0.5/sec', cost:60,    cps:0.5,   cnt:0},
+  {e:'👵',n:"Oma's Keuken",       d:'+2/sec',   cost:250,   cps:2,     cnt:0},
+  {e:'🔥',n:'Magische Oven',      d:'+8/sec',   cost:900,   cps:8,     cnt:0},
+  {e:'🏭',n:'Koekjesfabriek',     d:'+30/sec',  cost:3500,  cps:30,    cnt:0},
+  {e:'🤖',n:'Bakrobot',           d:'+100/sec', cost:12000, cps:100,   cnt:0},
+  {e:'⏰',n:'Tijdmachine',        d:'+400/sec', cost:50000, cps:400,   cnt:0},
+  {e:'🌀',n:'Koekjesportaal',     d:'+1.5K/s',  cost:2e5,   cps:1500,  cnt:0},
+  {e:'⚗️',n:'Alchemie Lab',       d:'+6K/s',    cost:8e5,   cps:6000,  cnt:0},
+  {e:'🛸',n:'Koekjes-UFO',        d:'+25K/s',   cost:3e6,   cps:25000, cnt:0},
+  {e:'🌌',n:'Zwart Gat Bakkerij', d:'+100K/s',  cost:1.5e7, cps:1e5,   cnt:0},
+  {e:'⚡',n:'Koekjesgod',         d:'+500K/s',  cost:8e7,   cps:5e5,   cnt:0},
+  {e:'💥',n:'Big Koek Bang',      d:'+2M/s',    cost:4e8,   cps:2e6,   cnt:0},
+  {e:'🌠',n:'Multiversum Oven',   d:'+10M/s',   cost:2e9,   cps:1e7,   cnt:0},
+  {e:'♾️',n:'Omega Koekjes',      d:'+100M/s',  cost:2e10,  cps:1e8,   cnt:0},
+  {e:'🏛️',n:'Titan Bakkerij',     d:'+1B/s',    cost:5e11,  cps:1e9,   cnt:0},
+  {e:'🔬',n:'Quantum Koekjes',    d:'+10B/s',   cost:5e12,  cps:1e10,  cnt:0},
+  {e:'🌑',n:'Donkere Oven',       d:'+100B/s',  cost:1e14,  cps:1e11,  cnt:0},
+  {e:'🌈',n:'Hyperdimensie',      d:'+1T/s',    cost:2e15,  cps:1e12,  cnt:0},
+  {e:'🌟',n:'Cosmos Singulariteit',d:'+10T/s',  cost:1e17,  cps:1e13,  cnt:0},
+];
+
+// Klik upgrades — elk heeft een aparte klikMult variabele
+var KLIK = [
+  {e:'⚡',n:'Turboklik',       d:'Klik kracht x2',    cost:150,   km:2,    cnt:0, max:1},
+  {e:'💥',n:'Megaklik',        d:'Klik kracht x3',    cost:1500,  km:3,    cnt:0, max:1},
+  {e:'🔥',n:'Ultraklik',       d:'Klik kracht x5',    cost:10000, km:5,    cnt:0, max:1},
+  {e:'☄️',n:'Godklik',         d:'Klik kracht x10',   cost:120000,km:10,   cnt:0, max:1},
+  {e:'🌟',n:'Universumklik',   d:'Klik kracht x20',   cost:8e6,   km:20,   cnt:0, max:1},
+  {e:'♾️',n:'Oneindigklik',    d:'Klik kracht x100',  cost:5e9,   km:100,  cnt:0, max:1},
+  {e:'🌌',n:'Kosmische Vinger',d:'Klik kracht x500',  cost:1e13,  km:500,  cnt:0, max:1},
+  {e:'🌈',n:'Regenboogklik',   d:'Klik kracht x2000', cost:1e16,  km:2000, cnt:0, max:1},
+];
+
+// CPS multipliers
+var MULT = [
+  {e:'✨',n:'Gouden Recept',    d:'Alles x2',    cost:2500,  mm:2,    cnt:0, max:1},
+  {e:'💎',n:'Diamanten Deeg',   d:'Alles x3',    cost:25000, mm:3,    cnt:0, max:1},
+  {e:'👑',n:'Koninklijk Recept',d:'Alles x5',    cost:3e5,   mm:5,    cnt:0, max:1},
+  {e:'🚀',n:'Galactisch Glazuur',d:'Alles x10',  cost:3e6,   mm:10,   cnt:0, max:1},
+  {e:'🌈',n:'Regenboogkristal', d:'Alles x25',   cost:8e7,   mm:25,   cnt:0, max:1},
+  {e:'🌌',n:'Kosmisch Meel',    d:'Alles x50',   cost:1e9,   mm:50,   cnt:0, max:1},
+  {e:'♾️',n:'Oneindige Boter',  d:'Alles x200',  cost:5e11,  mm:200,  cnt:0, max:1},
+  {e:'⚡',n:'Tijdkristal',      d:'Alles x1000', cost:1e14,  mm:1000, cnt:0, max:1},
+];
+
+var AUTO = [
+  {e:'🖱️',n:'Auto-Klikker I',  d:'1 klik/sec',     cost:500,   ac:1,     cnt:0},
+  {e:'⚡',n:'Turbo-Klikker',    d:'5 klik/sec',     cost:5000,  ac:5,     cnt:0},
+  {e:'🤖',n:'Robo-Klikker',     d:'20 klik/sec',    cost:30000, ac:20,    cnt:0},
+  {e:'🚀',n:'Raket-Klikker',    d:'100 klik/sec',   cost:2e5,   ac:100,   cnt:0},
+  {e:'💎',n:'Kwantum-Klikker',  d:'500 klik/sec',   cost:2e6,   ac:500,   cnt:0},
+  {e:'🌌',n:'Kosmische Klikker',d:'2000 klik/sec',  cost:2e7,   ac:2000,  cnt:0},
+  {e:'♾️',n:'God-Klikker',      d:'10000 klik/sec', cost:5e8,   ac:10000, cnt:0},
+];
+
+var PSHOP = [
+  {e:'⚡',n:'Dubbelklik Pass',    d:'Klik permanent x2',   cost:1, key:'dbl', owned:false},
+  {e:'💥',n:'Drievoudklik Pass',  d:'Klik permanent x3',   cost:2, key:'tri', owned:false},
+  {e:'🤖',n:'Auto-Klik Boost',    d:'Auto-kliks x3',       cost:2, key:'acb', owned:false},
+  {e:'✨',n:'CPS x2 Pass',        d:'CPS permanent x2',    cost:3, key:'c2',  owned:false},
+  {e:'💎',n:'CPS x5 Pass',        d:'CPS permanent x5',    cost:5, key:'c5',  owned:false},
+  {e:'👑',n:'CPS x20 Megapass',   d:'CPS permanent x20',   cost:8, key:'c20', owned:false},
+  {e:'🌟',n:'Gouden Vinger Pass',  d:'Klik permanent x500', cost:10,key:'gf',  owned:false},
+  {e:'🌌',n:'Kosmische Oven Pass', d:'CPS permanent x1000', cost:15,key:'co',  owned:false},
+];
+
+var ACH = [
+  {e:'🍪',n:'Eerste Hap',      d:'1 koekje',        f:function(){return G.total>=1;}},
+  {e:'💯',n:'100 Club',        d:'100 koekjes',     f:function(){return G.total>=100;}},
+  {e:'🔥',n:'Duizendpoot',     d:'1K koekjes',      f:function(){return G.total>=1000;}},
+  {e:'💎',n:'Diamanten Kok',   d:'10K koekjes',     f:function(){return G.total>=10000;}},
+  {e:'👑',n:'Koekjeskoning',   d:'100K koekjes',    f:function(){return G.total>=1e5;}},
+  {e:'🚀',n:'Miljonair',       d:'1M koekjes',      f:function(){return G.total>=1e6;}},
+  {e:'🌌',n:'Miljardair',      d:'1B koekjes',      f:function(){return G.total>=1e9;}},
+  {e:'🌠',n:'Biljoenair',      d:'1T koekjes',      f:function(){return G.total>=1e12;}},
+  {e:'⚡',n:'Snel Klikker',    d:'100/sec CPS',     f:function(){return calcCPS()>=100;}},
+  {e:'🌅',n:'Herboren',        d:'1x prestige',     f:function(){return G.prestige>=1;}},
+  {e:'🌈',n:'Prestige Pro',    d:'5x prestige',     f:function(){return G.prestige>=5;}},
+  {e:'🏆',n:'Verzamelaar',     d:'Alle productie',  f:function(){return PROD.every(function(u){return u.cnt>0;});}},
+  {e:'💸',n:'Shopper',         d:'1 prestige pass', f:function(){return PSHOP.some(function(p){return p.owned;});}},
+];
+var ACHU = {};
+
+// ======= MATH =======
+function clickMult() {
+  // Start at 1, multiply each bought klik upgrade
+  var m = 1;
+  for (var i = 0; i < KLIK.length; i++) {
+    if (KLIK[i].cnt > 0) {
+      m = m * KLIK[i].km;
+    }
+  }
+  if (PASS.dbl) m = m * 2;
+  if (PASS.tri) m = m * 3;
+  if (PASS.gf)  m = m * 500;
+  return m;
+}
+
+function cpsMult() {
+  var m = 1;
+  for (var i = 0; i < MULT.length; i++) {
+    if (MULT[i].cnt > 0) {
+      m = m * MULT[i].mm;
+    }
+  }
+  if (PASS.c2)  m = m * 2;
+  if (PASS.c5)  m = m * 5;
+  if (PASS.c20) m = m * 20;
+  if (PASS.co)  m = m * 1000;
+  return m;
+}
+
+function prestigeMult() {
+  return 1 + (G.prestige * 0.5);
+}
+
+// Click power = klik upgrades * prestige bonus (NOT CPS mult)
+function clickPower() {
+  return Math.max(1, clickMult() * prestigeMult());
+}
+
+function calcCPS() {
+  var base = 0;
+  for (var i = 0; i < PROD.length; i++) {
+    base = base + (PROD[i].cps * PROD[i].cnt);
+  }
+  var autoClicks = 0;
+  for (var i = 0; i < AUTO.length; i++) {
+    autoClicks = autoClicks + (AUTO[i].ac * AUTO[i].cnt);
+  }
+  if (PASS.acb) autoClicks = autoClicks * 3;
+  // Auto-clicks add (autoClicks * clickPower) to CPS
+  return (base * cpsMult() * prestigeMult()) + (autoClicks * clickPower());
+}
+
+function prodCost(u) { return Math.floor(u.cost * Math.pow(1.15, u.cnt)); }
+function autoCost(u) { return Math.floor(u.cost * Math.pow(1.12, u.cnt)); }
+
+function fmt(n) {
+  if (!isFinite(n) || n < 0) return '0';
+  if (n >= 1e21) return (n/1e21).toFixed(1)+'Sx';
+  if (n >= 1e18) return (n/1e18).toFixed(1)+'Qi';
+  if (n >= 1e15) return (n/1e15).toFixed(1)+'Qa';
+  if (n >= 1e12) return (n/1e12).toFixed(1)+'T';
+  if (n >= 1e9)  return (n/1e9).toFixed(1)+'B';
+  if (n >= 1e6)  return (n/1e6).toFixed(1)+'M';
+  if (n >= 1e3)  return (n/1e3).toFixed(1)+'K';
+  return Math.floor(n)+'';
+}
+
+// ======= HUD =======
+function hud() {
+  document.getElementById('COOKIES').textContent = fmt(G.cookies);
+  document.getElementById('TOTAL').textContent   = 'Totaal: ' + fmt(G.total);
+  document.getElementById('CPS').textContent     = '+' + fmt(calcCPS()) + '/sec';
+  document.getElementById('CP').textContent      = fmt(clickPower()) + ' per klik';
+  document.getElementById('MULT').textContent    = 'x' + fmt(cpsMult() * prestigeMult());
+  document.getElementById('PRES').textContent    = G.prestige + ' — +' + (G.prestige*50) + '%';
+  document.getElementById('PBTN').style.display  = G.total >= 1e21 ? 'block' : 'none';
+
+  var b = document.getElementById('BOOSTS');
+  b.innerHTML = '';
+  if (PASS.dbl) b.innerHTML += '<div class="bchip">⚡ Klik x2</div>';
+  if (PASS.tri) b.innerHTML += '<div class="bchip">💥 Klik x3</div>';
+  if (PASS.acb) b.innerHTML += '<div class="bchip">🤖 Auto x3</div>';
+  if (PASS.c2)  b.innerHTML += '<div class="bchip">✨ CPS x2</div>';
+  if (PASS.c5)  b.innerHTML += '<div class="bchip">💎 CPS x5</div>';
+  if (PASS.c20) b.innerHTML += '<div class="bchip">👑 CPS x20</div>';
+  if (PASS.gf)  b.innerHTML += '<div class="bchip">🌟 Klik x500</div>';
+  if (PASS.co)  b.innerHTML += '<div class="bchip">🌌 CPS x1000</div>';
+}
+
+// ======= RENDER TABS =======
+function tab(id, btn) {
+  G.activeTab = id;
+  var tabs = document.querySelectorAll('.tc');
+  var btns = document.querySelectorAll('.tbtn');
+  for (var i=0;i<tabs.length;i++) tabs[i].classList.remove('on');
+  for (var i=0;i<btns.length;i++) btns[i].classList.remove('on');
+  document.getElementById('tab-'+id).classList.add('on');
+  if (btn) btn.classList.add('on');
+  renderTab(id);
+}
+
+function renderTab(id) {
+  if (!id) id = G.activeTab;
+  if (id==='prod')  renderProd();
+  if (id==='klik')  renderKlik();
+  if (id==='auto')  renderAuto();
+  if (id==='pshop') renderPshop();
+}
+
+function card(emoji, name, desc, costStr, owned, canBuy, fn) {
+  var d = document.createElement('div');
+  d.className = 'uc ' + (canBuy ? 'buy' : 'nope');
+  d.innerHTML =
+    '<div class="ue">'+emoji+'</div>'+
+    '<div class="ui"><div class="un">'+name+'</div><div class="ud">'+desc+'</div></div>'+
+    '<div class="ur"><div class="ucost">🍪 '+costStr+'</div>'+(owned!==null?'<div class="uown">Bezit: '+owned+'</div>':'')+'</div>';
+  if (canBuy) d.onclick = fn;
+  return d;
+}
+
+function renderProd() {
+  var el = document.getElementById('tab-prod');
+  el.innerHTML = '<div class="ptitle">⬆ Productie Upgrades</div>';
+  for (var i=0; i<PROD.length; i++) {
+    (function(u) {
+      var c = prodCost(u);
+      var can = G.cookies >= c;
+      var node = card(u.e, u.n, u.d, fmt(c), u.cnt, can, function() {
+        var cost = prodCost(u);
+        if (G.cookies < cost) return;
+        G.cookies -= cost;
+        u.cnt++;
+        hud(); renderProd();
+        toast(u.e, u.n + ' gekocht! (' + u.cnt + ' stuks)');
+      });
+      el.appendChild(node);
+    })(PROD[i]);
+  }
+}
+
+function renderKlik() {
+  var el = document.getElementById('tab-klik');
+  el.innerHTML = '<div class="ptitle">⚡ Klik Kracht Upgrades</div>';
+
+  for (var i=0; i<KLIK.length; i++) {
+    (function(u) {
+      if (u.cnt >= u.max) return;
+      var can = G.cookies >= u.cost;
+      var node = card(u.e, u.n, u.d, fmt(u.cost), null, can, function() {
+        if (G.cookies < u.cost) return;
+        G.cookies -= u.cost;
+        u.cnt = 1;
+        hud(); renderKlik();
+        toast(u.e, u.n + ' gekocht! Klik kracht nu: ' + fmt(clickPower()));
+      });
+      el.appendChild(node);
+    })(KLIK[i]);
+  }
+
+  var sep = document.createElement('div');
+  sep.className = 'ptitle';
+  sep.style.marginTop = '10px';
+  sep.textContent = '✨ Alles Vermenigvuldig Upgrades';
+  el.appendChild(sep);
+
+  for (var i=0; i<MULT.length; i++) {
+    (function(u) {
+      if (u.cnt >= u.max) return;
+      var can = G.cookies >= u.cost;
+      var node = card(u.e, u.n, u.d, fmt(u.cost), null, can, function() {
+        if (G.cookies < u.cost) return;
+        G.cookies -= u.cost;
+        u.cnt = 1;
+        hud(); renderKlik();
+        toast(u.e, u.n + ' gekocht! Alles x' + u.mm);
+      });
+      el.appendChild(node);
+    })(MULT[i]);
+  }
+}
+
+function renderAuto() {
+  var el = document.getElementById('tab-auto');
+  el.innerHTML = '<div class="ptitle">🤖 Auto-Klikkers</div>';
+  for (var i=0; i<AUTO.length; i++) {
+    (function(u) {
+      var c = autoCost(u);
+      var can = G.cookies >= c;
+      var node = card(u.e, u.n, u.d, fmt(c), u.cnt, can, function() {
+        var cost = autoCost(u);
+        if (G.cookies < cost) return;
+        G.cookies -= cost;
+        u.cnt++;
+        hud(); renderAuto();
+        toast(u.e, u.n + ' gekocht!');
+      });
+      el.appendChild(node);
+    })(AUTO[i]);
+  }
+}
+
+function renderPshop() {
+  var spent = 0;
+  for (var i=0; i<PSHOP.length; i++) if (PSHOP[i].owned) spent += PSHOP[i].cost;
+  var avail = G.prestigePts - spent;
+
+  var el = document.getElementById('tab-pshop');
+  el.innerHTML =
+    '<div class="ptitle">✨ Prestige Shop</div>'+
+    '<div style="background:rgba(255,107,157,.07);border:1px solid rgba(255,107,157,.2);border-radius:11px;padding:10px 13px;margin-bottom:4px;">'+
+    '<div style="font-size:.63rem;color:rgba(255,107,157,.6);text-transform:uppercase;letter-spacing:2px;">Prestige Punten</div>'+
+    '<div style="font-family:\'Fredoka One\',cursive;font-size:1.2rem;color:#ff6b9d;">'+avail+' beschikbaar</div>'+
+    '<div style="font-size:.64rem;color:rgba(255,255,255,.26);margin-top:2px;">Totaal: '+G.prestigePts+' pt — 1 punt per prestige</div>'+
+    '</div>';
+
+  for (var i=0; i<PSHOP.length; i++) {
+    (function(p) {
+      var canBuy = !p.owned && avail >= p.cost;
+      var d = document.createElement('div');
+      d.className = 'pc2 '+(p.owned?'done':canBuy?'buy':'nope');
+      d.innerHTML =
+        '<div class="ue">'+p.e+'</div>'+
+        '<div class="ui"><div class="un">'+p.n+'</div><div class="ud">'+p.d+'</div>'+
+        (p.owned?'<div class="pcbadge">✅ Permanent actief</div>':'')+'</div>'+
+        '<div class="ur"><div class="pccost">✨ '+p.cost+'</div></div>';
+      if (canBuy) d.onclick = function() {
+        PASS[p.key] = true;
+        p.owned = true;
+        hud(); renderPshop();
+        toast(p.e, p.n + ' permanent gekocht!');
+      };
+      el.appendChild(d);
+    })(PSHOP[i]);
+  }
+
+  var info = document.createElement('div');
+  info.style.cssText='margin-top:8px;padding:10px 13px;background:rgba(255,255,255,.03);border-radius:10px;font-size:.69rem;color:rgba(255,255,255,.3);line-height:1.9;';
+  info.innerHTML='<b style="color:rgba(255,255,255,.5)">ℹ Prestige uitleg</b><br>• Elke prestige → +50% permanente bonus (stapelt!)<br>• Gamepasses blijven na reset<br>• Vereist 1Sx (10²¹) totaal koekjes';
+  el.appendChild(info);
+}
+
+function renderAch() {
+  var g = document.getElementById('ACHGRID');
+  g.innerHTML = '';
+  for (var i=0; i<ACH.length; i++) {
+    var a = ACH[i];
+    var d = document.createElement('div');
+    d.className = 'av '+(ACHU[a.n]?'on':'off');
+    d.textContent = a.e;
+    d.setAttribute('data-t', a.n+': '+a.d);
+    g.appendChild(d);
+  }
+}
+
+function checkAch() {
+  for (var i=0; i<ACH.length; i++) {
+    var a = ACH[i];
+    if (!ACHU[a.n] && a.f()) {
+      ACHU[a.n] = true;
+      toast('🏆', 'Achievement: '+a.n+'!');
+      renderAch();
+    }
+  }
+}
+
+// ======= CLICK COOKIE =======
+document.getElementById('COOKIE').onclick = function(e) {
+  var cp = clickPower();
+  G.cookies += cp;
+  G.total += cp;
+  // Update score display IMMEDIATELY
+  document.getElementById('COOKIES').textContent = fmt(G.cookies);
+  document.getElementById('TOTAL').textContent = 'Totaal: ' + fmt(G.total);
+  document.getElementById('CP').textContent = fmt(cp) + ' per klik';
+  checkAch();
+
+  // Float text
+  var s = document.createElement('div');
+  s.className = 'ft';
+  s.textContent = '+' + fmt(cp);
+  s.style.left = (e.clientX - 20) + 'px';
+  s.style.top = (e.clientY - 20) + 'px';
+  document.body.appendChild(s);
+  setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);}, 900);
+};
+
+// ======= TOAST =======
+var TT;
+function toast(icon, text) {
+  document.getElementById('TICON').textContent = icon;
+  document.getElementById('TTEXT').textContent = text;
+  var t = document.getElementById('TOAST');
+  t.classList.add('show');
+  clearTimeout(TT);
+  TT = setTimeout(function(){t.classList.remove('show');}, 3000);
+}
+
+// ======= PRESTIGE =======
+function doPrestige() {
+  if (G.total < 1e21) return;
+  G.prestige++;
+  G.prestigePts++;
+  G.cookies = 0;
+  G.total = 0;
+  for (var i=0;i<PROD.length;i++) PROD[i].cnt = 0;
+  for (var i=0;i<KLIK.length;i++) KLIK[i].cnt = 0;
+  for (var i=0;i<MULT.length;i++) MULT[i].cnt = 0;
+  for (var i=0;i<AUTO.length;i++) AUTO[i].cnt = 0;
+  hud();
+  renderTab();
+  renderAch();
+  checkAch();
+  toast('✨', 'Prestige #'+G.prestige+'! +'+(G.prestige*50)+'% voor altijd! +1 punt!');
+}
+
+// ======= GAME LOOP =======
+var lastRender = 0;
+function loop() {
+  var now = Date.now();
+  var dt = (now - G.lastTime) / 1000;
+  G.lastTime = now;
+
+  var cps = calcCPS();
+  if (cps > 0) {
+    G.cookies += cps * dt;
+    G.total += cps * dt;
+  }
+
+  hud();
+  checkAch();
+
+  // Re-render upgrades every 800ms so green/grey updates
+  if (now - lastRender > 800) {
+    lastRender = now;
+    renderTab();
+  }
+
+  requestAnimationFrame(loop);
+}
+
+// ======= START =======
+renderProd();
+renderAch();
+hud();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
